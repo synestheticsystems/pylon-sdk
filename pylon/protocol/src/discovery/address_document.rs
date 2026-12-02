@@ -122,6 +122,7 @@ mod tests {
             addresses: Vec::new(),
             relay_url: None,
             station_sign_in: StationSignIn {
+                redirect_mode: Default::default(),
                 issuer: "https://id.example.com".into(),
                 client_id: "app_stations".into(),
                 oidc_scopes: vec!["openid".into()],
@@ -187,7 +188,12 @@ mod tests {
             endpoint_id: examples::station().to_string(),
             addresses: vec!["203.0.113.5:4433".into()],
             relay_url: Some("https://relay.example.com/".into()),
-            station_sign_in: StationSignIn { issuer: "https://id.example.com".into(), client_id: "c".into(), oidc_scopes: Vec::new() },
+            station_sign_in: StationSignIn {
+                redirect_mode: Default::default(),
+                issuer: "https://id.example.com".into(),
+                client_id: "c".into(),
+                oidc_scopes: Vec::new(),
+            },
             applications: vec![examples::statement(b"a hosting's envelope".to_vec())],
         };
         let written = serde_json::to_value(&document).unwrap();

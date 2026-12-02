@@ -59,6 +59,7 @@ pub(crate) struct Provider {
     /// The stations' client, whose ID tokens sign a station in. The well-known document names
     /// it, so that a station signs in as it.
     pub station_client_id: String,
+    pub station_redirect_mode: koinon_pylon_protocol::rest::StationRedirectMode,
 }
 
 /// Where the server keeps its node's records.
@@ -136,6 +137,7 @@ pub(crate) const SESSION_SIGNING_KEY: &str = "PYLON_SESSION_SIGNING_KEY";
 pub(crate) const OIDC_ISSUER: &str = "PYLON_OIDC_ISSUER";
 pub(crate) const WEB_CLIENT_IDS: &str = "PYLON_WEB_CLIENT_IDS";
 pub(crate) const STATION_CLIENT_ID: &str = "PYLON_STATION_CLIENT_ID";
+pub(crate) const STATION_REDIRECT_MODE: &str = "PYLON_STATION_REDIRECT_MODE";
 pub(crate) const WEB_ORIGINS: &str = "PYLON_WEB_ORIGINS";
 pub(crate) const ADVERTISED_ADDRESSES: &str = "PYLON_ADVERTISED_ADDRESSES";
 pub(crate) const RELAYS: &str = "PYLON_RELAYS";
@@ -240,6 +242,11 @@ impl Config {
             issuer: parse_issuer(&required(OIDC_ISSUER)?)?,
             web_client_ids: parse_list(WEB_CLIENT_IDS, &required(WEB_CLIENT_IDS)?, |id| Ok(id.to_owned()))?,
             station_client_id: required(STATION_CLIENT_ID)?.trim().to_owned(),
+            station_redirect_mode: match lookup(STATION_REDIRECT_MODE)?.as_deref() {
+                None | Some("custom_scheme") => koinon_pylon_protocol::rest::StationRedirectMode::CustomScheme,
+                Some("loopback") => koinon_pylon_protocol::rest::StationRedirectMode::Loopback,
+                Some(_) => return Err(ConfigError::new(STATION_REDIRECT_MODE, "must be custom_scheme or loopback")),
+            },
         };
         let web_origins = match lookup(WEB_ORIGINS)? {
             Some(text) => parse_list(WEB_ORIGINS, &text, parse_origin)?,

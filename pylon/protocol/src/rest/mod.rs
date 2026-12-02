@@ -27,4 +27,4 @@ pub use scope_listing::{DeviceKind, ListedDevice, ListedScope, ListedStation, Li
 pub use session::{Person, Session, SessionRequest, SESSION_REFUSED_ON_WEBSOCKET};
 pub use signed_statement::SignedStatement;
 pub use weigh_request::WeighRequest;
-pub use well_known::{StationSignIn, WellKnown, MAX_WELL_KNOWN_LEN, STATION_REDIRECT_URI};
+pub use well_known::{StationRedirectMode, StationSignIn, WellKnown, MAX_WELL_KNOWN_LEN, STATION_REDIRECT_URI};

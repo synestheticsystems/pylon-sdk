@@ -46,6 +46,7 @@ fn a_production_environment_reads_as_these_settings() {
     assert_eq!(
         config.provider,
         Provider {
+            station_redirect_mode: Default::default(),
             issuer: "https://id.idp.to".to_owned(),
             web_client_ids: vec!["app_web".to_owned(), "app_web_development".to_owned()],
             station_client_id: "app_stations".to_owned(),
@@ -249,4 +250,15 @@ fn the_servers_own_relays_listed_alone_are_its_relays() {
     let relays = read(&environment).unwrap().relays;
 
     assert_eq!(relays, Relays::Own(["https://relay.koinon.cloud", "https://relay-2.koinon.cloud"].map(|url| url.parse().unwrap()).into()));
+}
+
+#[test]
+fn loopback_is_an_explicit_station_client_setting() {
+    let mut environment = production();
+    environment.insert("PYLON_STATION_REDIRECT_MODE", "loopback".into());
+    assert_eq!(read(&environment).unwrap().provider.station_redirect_mode, koinon_pylon_protocol::rest::StationRedirectMode::Loopback);
+    environment.insert("PYLON_STATION_REDIRECT_MODE", "custom_scheme".into());
+    assert_eq!(read(&environment).unwrap().provider.station_redirect_mode, koinon_pylon_protocol::rest::StationRedirectMode::CustomScheme);
+    environment.insert("PYLON_STATION_REDIRECT_MODE", "typo".into());
+    assert_eq!(refused(&environment), "PYLON_STATION_REDIRECT_MODE");
 }

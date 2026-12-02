@@ -73,8 +73,12 @@ impl TestServer {
     async fn started(waits: Option<Waits>, relays: Relays, engine: SqliteStorageEngine) -> TestServer {
         let provider = TestProvider::start().await;
         let (node, context) = node::open(engine, &test_keys::session_keys()).await.unwrap();
-        let settings =
-            Provider { issuer: provider.issuer.clone(), web_client_ids: vec![WEB_CLIENT.into()], station_client_id: STATION_CLIENT.into() };
+        let settings = Provider {
+            station_redirect_mode: Default::default(),
+            issuer: provider.issuer.clone(),
+            web_client_ids: vec![WEB_CLIENT.into()],
+            station_client_id: STATION_CLIENT.into(),
+        };
         let secret_key = SecretKey::generate();
         let registry = Arc::new(
             crate::registry::hosting::RegistryIdentity::load(&context, secret_key.clone(), SERVER_NAME, "koinon.cloud").await.unwrap(),

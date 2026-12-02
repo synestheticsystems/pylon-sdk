@@ -64,13 +64,33 @@ pub struct WellKnown {
     pub applications: Vec<SignedStatement>,
 }
 
+/// How the native client receives the browser's authorization response. A missing mode
+/// preserves the callback used by released stations. Loopback requires a provider client
+/// registered for desktop loopback redirects, and a station that supports this mode.
+#[derive(Debug, Default, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum StationRedirectMode {
+    #[default]
+    CustomScheme,
+    Loopback,
+}
+
+impl StationRedirectMode {
+    pub fn is_custom_scheme(&self) -> bool {
+        *self == Self::CustomScheme
+    }
+}
+
 /// How a station signs a person in to this registry, as a native app does (RFC 8252): with the
 /// identity provider the registry trusts, as the public client the provider registered for
-/// stations, whose one redirect is [`STATION_REDIRECT_URI`]. The station then hands the ID
+/// stations, with the callback selected by `redirect_mode`. The station then hands the ID
 /// token to the registry in a [`crate::RequestToServer::SignIn`] or a
 /// [`crate::RequestToRegistry::SignIn`].
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct StationSignIn {
+    /// Custom scheme by default; loopback uses a temporary 127.0.0.1 port and /auth/callback.
+    #[serde(default, skip_serializing_if = "StationRedirectMode::is_custom_scheme")]
+    pub redirect_mode: StationRedirectMode,
     /// The provider's issuer, such as `https://id.idp.to`. The station reads the provider's
     /// endpoints from its discovery document, at the issuer followed by
     /// `/.well-known/openid-configuration`, and the registry accepts only ID tokens this issuer
@@ -105,6 +125,20 @@ mod tests {
         })
     }
 
+    #[test]
+    fn callback_mode_defaults_to_the_released_behavior_and_rejects_unknown_modes() {
+        let old = document_json("e");
+        let document: WellKnown = serde_json::from_value(old.clone()).unwrap();
+        assert_eq!(document.station_sign_in.redirect_mode, StationRedirectMode::CustomScheme);
+        let mut current = old;
+        current["station_sign_in"]["redirect_mode"] = json!("loopback");
+        let document: WellKnown = serde_json::from_value(current.clone()).unwrap();
+        assert_eq!(document.station_sign_in.redirect_mode, StationRedirectMode::Loopback);
+        assert_eq!(serde_json::to_value(document).unwrap(), current);
+        current["station_sign_in"]["redirect_mode"] = json!("unknown");
+        assert!(serde_json::from_value::<WellKnown>(current).is_err());
+    }
+
     /// An endorsement, as the application's key signed it.
     fn hosted() -> SignedStatement {
         examples::statement(b"a hosting's envelope".to_vec())
@@ -121,6 +155,7 @@ mod tests {
             addresses: vec!["203.0.113.5:4433".into(), "[2001:db8::5]:4433".into()],
             relay_url: Some("https://relay.example.com/".into()),
             station_sign_in: StationSignIn {
+                redirect_mode: Default::default(),
                 issuer: "https://id.example.com".into(),
                 client_id: "app_stations".into(),
                 oidc_scopes: vec!["openid".into(), "profile".into(), "email".into()],
