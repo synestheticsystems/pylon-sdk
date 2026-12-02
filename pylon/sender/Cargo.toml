@@ -1,0 +1,23 @@
+[package]
+name = "koinon-pylon-sender"
+version = "0.1.0"
+edition.workspace = true
+publish = false
+description = "Pair with Pylon and send signed print and scale requests directly"
+
+[dependencies]
+ankurah = { workspace = true }
+ankurah-commons = { workspace = true }
+ankurah-storage-sled = { workspace = true }
+iroh = { workspace = true }
+iroh-mdns-address-lookup = "0.6.1"
+koinon-commons = { workspace = true }
+koinon-pylon-protocol = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true, features = ["macros", "rt-multi-thread", "time", "io-util"] }
+
+[dev-dependencies]
+tempfile = { workspace = true }

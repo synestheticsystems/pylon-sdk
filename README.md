@@ -16,6 +16,8 @@ released version-1 registration compatibility path, and includes the
 - `koinon-pylon-protocol`: discovery, signed jobs, registration and direct protocol types,
   plus the registry HTTP request and response types.
 - `koinon-pylon-model`: the records needed by the registry and compatibility migration.
+- `koinon-pylon-sender`: a [direct sender library](pylon/sender/README.md) with persistent
+  pairing, signed print jobs, device listing and scale reads. Includes a runnable example.
 
 These are Git dependencies, pinned together to a commit. They are not crates.io releases.
 All external dependencies are public. The lockfile pins the tested dependency graph.

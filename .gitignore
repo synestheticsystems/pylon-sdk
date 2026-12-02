@@ -2,3 +2,4 @@
 .env
 *.sqlite*
 *.pem
+.pylon-sender/

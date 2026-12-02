@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["pylon/model", "pylon/protocol", "pylon/server"]
+members = ["pylon/model", "pylon/protocol", "pylon/server", "pylon/sender"]
 
 [workspace.package]
 edition = "2021"
