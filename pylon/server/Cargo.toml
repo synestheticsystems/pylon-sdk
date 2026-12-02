@@ -1,0 +1,47 @@
+[package]
+name    = "koinon-pylon-server"
+version = "0.0.0"
+edition.workspace = true
+publish = false
+
+[dependencies]
+ankurah                  = { workspace = true }
+ankurah-commons          = { workspace = true }
+ankurah-jwt-auth         = { workspace = true }
+# The store in production, on the shared Cloud SQL instance; SQLite serves a run on one computer.
+ankurah-storage-postgres = { workspace = true }
+ankurah-storage-sqlite   = { workspace = true }
+ankurah-websocket-server = { workspace = true }
+anyhow                   = { workspace = true }
+axum                     = { workspace = true }
+base64                   = { workspace = true }
+bincode                  = { workspace = true }
+getrandom                = { workspace = true }
+iroh                     = { workspace = true }
+# Checks the ID tokens of the identity provider that people sign in with, against the keys
+# it publishes, which reqwest fetches.
+jsonwebtoken             = { workspace = true }
+koinon-commons           = { workspace = true }
+koinon-pylon-model       = { workspace = true }
+koinon-pylon-protocol    = { workspace = true }
+# reqwest brings no crypto provider of its own, and panics if it builds a client before one
+# is installed: the server installs ring's, through rustls, which iroh already uses, so that
+# the server carries one crypto stack.
+reqwest                  = { workspace = true }
+rustls                   = { workspace = true }
+serde                    = { workspace = true }
+serde_json               = { workspace = true }
+sha2                     = { workspace = true }
+subtle                   = { workspace = true }
+thiserror                = { workspace = true }
+tokio                    = { workspace = true, features = ["macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
+tower-http               = { workspace = true, features = ["cors"] }
+tracing                  = { workspace = true }
+tracing-subscriber       = { workspace = true, features = ["env-filter"] }
+
+[dev-dependencies]
+jwt-simple               = { workspace = true }
+# `form` writes the body of the token request the end-to-end test sends as the web app.
+reqwest                  = { workspace = true, features = ["form"] }
+tempfile                 = { workspace = true }
+tower                    = { workspace = true, features = ["util"] }

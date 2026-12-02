@@ -1,0 +1,27 @@
+{
+  "roles": {
+    "person": ["signed_in"]
+  },
+  "collections": {
+    "org.ankurah.commons.scopes.scope": { "read": "signed_in" },
+    "org.ankurah.commons.graph.dyn_edge": { "read": "signed_in" },
+    "org.koinon.commons.registry.station_assignment": { "read": "signed_in" },
+    "registry.registration": { "read": "signed_in" },
+    "org.ankurah.commons.authority.grant": { "read": "signed_in" },
+    "access.membership": {
+      "read": "signed_in",
+      "scope": [{ "filter": "principal = $jwt.sub", "applies_to": "read" }]
+    },
+    "org.ankurah.commons.identity.principal": {
+      "read": "signed_in",
+      "scope": [{ "filter": "id = $jwt.sub", "applies_to": "read" }]
+    },
+    "devices.station": { "read": "signed_in" },
+    "devices.device": { "read": "signed_in" },
+    "devices.printer": { "read": "signed_in" },
+    "devices.scale": { "read": "signed_in" },
+    "org.koinon.commons.devices.media": { "read": "signed_in" },
+    "jobs.device_task": { "read": "signed_in" },
+    "jobs.print_job": { "read": "signed_in" }
+  }
+}

@@ -1,0 +1,43 @@
+[k3kMj92vydewxqAkZJVlhDdEE9OaI8sQzEy-ltLeb5g]
+nonce: oVwLjIE3cUqqaPpB1IEVEquPQfQCyW1NcSkiWciKkTw, timestamp: 2026-11-20T06:53:45.581Z
+lww: { label: "access.api_key", name: "ApiKey" }, member: system:model
+
+[kT7RKALCw7yh32C0b5WTCZxo7a7OxRrDgdC6qGQW3Us]
+nonce: VUpkN7yUuO8FLuhL4K0J4iq4MrlOhfmd9MZjKfERqO0, timestamp: 2026-11-20T06:53:45.582Z
+lww: {
+    name: "name"
+    backend: "lww"
+    value_type: "string"
+    minted_for: $access.api_key
+    target_model: none
+}
+member: system:property
+
+[Pmj5Dm0J-6TU3BqRZmnioZft8KKd02pL_Gq-BwJuTr8]
+nonce: Hhk1ayOWkxKlcl_lgLIQLdIGD7hWq8zXOdj44kHbHFE, timestamp: 2026-11-20T06:53:45.582Z
+lww: {
+    model: $access.api_key
+    property: $name
+    optional: false
+}
+member: system:model-property
+
+[dyFpJinslwuNkkzYpXbkkbZ5yJvmfkP7t-YpOR0zOY8]
+nonce: 7LBjPdP4u4iDjxuX_qclfNQTrQVexVcQjQFf64rL2_Q, timestamp: 2026-11-20T06:53:45.582Z
+lww: {
+    name: "secret_hash"
+    backend: "lww"
+    value_type: "string"
+    minted_for: $access.api_key
+    target_model: none
+}
+member: system:property
+
+[o5QumYi1-lEsl6u0a0ZXNjee8nOOqMrYuSLHCBSblGY]
+nonce: h_67Gvuoexl5EUnVFwZ7hLoxuNmOv3zkIsBIc2FQv7E, timestamp: 2026-11-20T06:53:45.582Z
+lww: {
+    model: $access.api_key
+    property: $secret_hash
+    optional: false
+}
+member: system:model-property

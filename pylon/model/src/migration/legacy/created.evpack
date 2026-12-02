@@ -1,0 +1,43 @@
+[b8gFJFUqwCgbg08XyEcfAszpwIFjhvLS-g-KShvrfBE]
+nonce: O6FjTIVYXcFXJARlAkoU4EiTn1lhKd1NfIiF0ZTrHwo, timestamp: 2026-11-16T02:14:23.420Z
+lww: { label: "records.created", name: "Created" }, member: system:model
+
+[FvESAOcLp-fmWQOHamNm4h3fY5gobddxkTmapyqD2Fw]
+nonce: eCG6ETRNn3dTzQ8Z0JetqYofEv6udPEexpgxZ_FkR64, timestamp: 2026-11-16T02:14:23.420Z
+lww: {
+    name: "created"
+    backend: "lww"
+    value_type: "i64"
+    minted_for: $records.created
+    target_model: none
+}
+member: system:property
+
+[oSndFv0pQ0uxVM7gag8pgSNSKIrJONUJpL_JOAF-mMg]
+nonce: OyD5ds0TvoJzDJS033MJOjLWSM_i3oZyycHLfP0clxQ, timestamp: 2026-11-16T02:14:23.420Z
+lww: {
+    model: $records.created
+    property: $created
+    optional: false
+}
+member: system:model-property
+
+[c6pglo2jowz4GSblapVg9Lwz6309q0PiNsw64oAWP3s]
+nonce: A20nznptUal8DBiBSGUOnzSPRNu0DDdLikFZvjKSHB0, timestamp: 2026-11-16T02:14:23.420Z
+lww: {
+    name: "by"
+    backend: "lww"
+    value_type: "entityid"
+    minted_for: $records.created
+    target_model: none
+}
+member: system:property
+
+[7KWOqgbXKZcy2DHoorW72MQ64W9dyMl5jZe_S9vV5ig]
+nonce: aVdwZ4Ox4LuybFM0608efIep_vDnI9kHU45oGh4heWc, timestamp: 2026-11-16T02:14:23.420Z
+lww: {
+    model: $records.created
+    property: $by
+    optional: false
+}
+member: system:model-property

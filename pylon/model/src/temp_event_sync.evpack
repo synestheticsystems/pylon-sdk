@@ -1,0 +1,23 @@
+[swxMiFxHDrpCA-IuIQl8Dc5A7M053Xd3Al16JRafhkA]
+nonce: JdC77kfjWC9rj3DUHJZ1PkWbX6s3bEtuTjYtP7PXGSA, timestamp: 2026-12-02T10:16:16.233Z
+lww: { label: "org.koinon.pylon.temp_event_sync", name: "TempEventSync" }, member: system:model
+
+[uea4ZtIKobBTCwVhBAZXGnY8x-ow-CttCGSYNZsdo_U]
+nonce: 9RYiNooSC7FQQUN7E9EqVVs9wl0rFtFH2kNQoa0ujak, timestamp: 2026-12-02T10:16:16.233Z
+lww: {
+    name: "events"
+    backend: "lww"
+    value_type: "binary"
+    minted_for: $org.koinon.pylon.temp_event_sync
+    target_model: none
+}
+member: system:property
+
+[sKi-sH8qqxr47tye2TxlKOXA9murlRzHaZWFvXWqMp4]
+nonce: YAlgyaovfEdv21Nin9bWvdw8lJM-VMcra52lRCoODfI, timestamp: 2026-12-02T10:16:16.233Z
+lww: {
+    model: $org.koinon.pylon.temp_event_sync
+    property: $events
+    optional: false
+}
+member: system:model-property

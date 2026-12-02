@@ -1,0 +1,43 @@
+[vWU3HdKaBasO5kRllSoq1yZmNGvORMT24tH1lv5Fd0k]
+nonce: TQEMlJAioOHDLets_QRT308svWvwhIfS85B8h7mbQ-c, timestamp: 2026-11-16T02:14:23.384Z
+lww: { label: "identity.identity_binding", name: "IdentityBinding" }, member: system:model
+
+[6tZXfKjev23XhjBRqKMipFu3ITlb0dGfd6GA_ZxvkYY]
+nonce: k79MOJDWWAN1mCfHOJ0OKQ4A5eIXXrDn0viRQ4WcJSU, timestamp: 2026-11-16T02:14:23.384Z
+lww: {
+    name: "principal"
+    backend: "lww"
+    value_type: "entityid"
+    minted_for: $identity.identity_binding
+    target_model: none
+}
+member: system:property
+
+[9RwBBLVxYBNtqeKeIo8pi2J-sUgyBNsn36Kyu1apkZQ]
+nonce: TyTmzOVmFjRuWIVlP1m3lJu9QU4hi-7r2qV7Lz-DIb4, timestamp: 2026-11-16T02:14:23.384Z
+lww: {
+    model: $identity.identity_binding
+    property: $principal
+    optional: false
+}
+member: system:model-property
+
+[TCCXz_n-W51q-SN5hHb2Hr_1GkvdzN1EzCK1z0KOkrU]
+nonce: O0ScEa9IUCXzqvw9WZXeBPOMYFufQ0D5qk1y16IJW0s, timestamp: 2026-11-16T02:14:23.384Z
+lww: {
+    name: "subject"
+    backend: "lww"
+    value_type: "string"
+    minted_for: $identity.identity_binding
+    target_model: none
+}
+member: system:property
+
+[H6kpW5ymbwVnaI7v4GS5N5oZvj9cg4qWABt0sWPa0s8]
+nonce: IiNkfHKlkMnuKOHcXx3mdf5RfP7nwWls90ygmdYtGjo, timestamp: 2026-11-16T02:14:23.384Z
+lww: {
+    model: $identity.identity_binding
+    property: $subject
+    optional: false
+}
+member: system:model-property

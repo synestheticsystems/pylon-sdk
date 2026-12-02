@@ -1,0 +1,23 @@
+[kGj9_bHBKL6duthCXTbeeHsaryTJ7pN7NGNOrmLf97c]
+nonce: Y2s1B8bpMYvq4PwL5k2-BS2cJOlpFdPhA7g6j0fC9b0, timestamp: 2026-11-20T06:53:45.582Z
+lww: { label: "access.membership", name: "Membership" }, member: system:model
+
+[3Hbrr7rGCWJGg3P_XjPPFmCcxDWCWBFx3e1hCbT5_lg]
+nonce: YP5I9GjXpOo2j0t-c0k3hUUHdeW53hfO2nzofJYcDrQ, timestamp: 2026-11-20T06:53:45.582Z
+lww: {
+    name: "principal"
+    backend: "lww"
+    value_type: "entityid"
+    minted_for: $access.membership
+    target_model: none
+}
+member: system:property
+
+[QmwnqPgkeYMGRP58VTTm3If1RhtGvZsiAdWAakSTAFY]
+nonce: UKDGBRelsgltqfAn7CU01nLNMW7lzpKwKYObPQK2278, timestamp: 2026-11-20T06:53:45.582Z
+lww: {
+    model: $access.membership
+    property: $principal
+    optional: false
+}
+member: system:model-property

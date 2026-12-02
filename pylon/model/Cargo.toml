@@ -1,0 +1,22 @@
+[package]
+name    = "koinon-pylon-model"
+version = "0.0.0"
+edition.workspace = true
+publish = false
+
+[dependencies]
+anyhow          = { workspace = true }
+bincode         = { workspace = true }
+ankurah         = { workspace = true }
+ankurah-commons = { workspace = true }
+koinon-commons  = { workspace = true }
+serde           = { workspace = true }
+thiserror       = { workspace = true }
+
+[dev-dependencies]
+# Cross-node event import on the station and server storage engines.
+ankurah-storage-sled   = { workspace = true }
+ankurah-storage-sqlite = { workspace = true }
+# A record as created and as fetched, compared whole.
+serde_json           = { workspace = true }
+tokio                = { workspace = true, features = ["macros", "rt"] }

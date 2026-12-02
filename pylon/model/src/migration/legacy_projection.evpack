@@ -1,0 +1,43 @@
+[T2ANSPO96fj-z-QCwjOwmh2JfgSd8vZI2JF96pzUtuA]
+nonce: Ymof1DZsqPehnMkinV5IAhqTifU43y3w7ttHfrgUEVE, timestamp: 2026-12-02T11:15:57.348Z
+lww: { label: "org.koinon.pylon.legacy_projection", name: "LegacyProjection" }, member: system:model
+
+[rQOERFT3MZhlEliL54HKuK8nqV98BODHBreAqgOpCNc]
+nonce: vNzRqUWpPVM25O3gXKqmjsOR-J2ESe2v__JKUU0872o, timestamp: 2026-12-02T11:15:57.349Z
+lww: {
+    name: "media"
+    backend: "lww"
+    value_type: "binary"
+    minted_for: $org.koinon.pylon.legacy_projection
+    target_model: none
+}
+member: system:property
+
+[WMe9lAGZPtXIs1eOHjy7ulq8xYu4rcT5VWDjXymAHic]
+nonce: oe2_m1R3WHxp5dVOh89l61kxRL5j3l159flHcLcjtFM, timestamp: 2026-12-02T11:15:57.349Z
+lww: {
+    model: $org.koinon.pylon.legacy_projection
+    property: $media
+    optional: true
+}
+member: system:model-property
+
+[e2o3vyOsXh6QuAHAL_mM1MFm9awrNZZ8KYFVTyMgNWw]
+nonce: CcgXUhZsZan5LaCEMAMrYXMeSjD3qURTGx3j8Yje8Qo, timestamp: 2026-12-02T11:15:57.349Z
+lww: {
+    name: "closed"
+    backend: "lww"
+    value_type: "binary"
+    minted_for: $org.koinon.pylon.legacy_projection
+    target_model: none
+}
+member: system:property
+
+[2XwkNGZv9vK7RZ4WVwOejMoLVUh3XvVEz0e9q757FQQ]
+nonce: hFpON_eogY2WbDVmpsHMmsCQW4GVmvrbZkOjjL8bKKU, timestamp: 2026-12-02T11:15:57.349Z
+lww: {
+    model: $org.koinon.pylon.legacy_projection
+    property: $closed
+    optional: true
+}
+member: system:model-property

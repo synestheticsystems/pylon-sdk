@@ -1,0 +1,83 @@
+[9J52GuMASQzfCUgKJ3PhFO7trfK9CjxVmTYUT65X-YY]
+nonce: mstpL6nV41dWhq6Uy8_MNIJcLPhAysFVHIBRVOQqlEg, timestamp: 2026-11-16T02:14:23.410Z
+lww: { label: "records.closed", name: "Closed" }, member: system:model
+
+[PF26Ux3-82XoWD_gSrdZH5rIlraucNAJTdghBRGuLlE]
+nonce: pLi1LGzpct51eLWVfRBhrSlf8C7LzQikwAtuinvHP8E, timestamp: 2026-11-16T02:14:23.410Z
+lww: {
+    name: "closed"
+    backend: "lww"
+    value_type: "i64"
+    minted_for: $records.closed
+    target_model: none
+}
+member: system:property
+
+[SWfScn-3cPOeibz0kqc2gfAzPgKBAuRZ36L48mcCAaI]
+nonce: DzjGQgzTCFrJOEgAWcv-RpDknZz5usy3vTUGYyDZnzE, timestamp: 2026-11-16T02:14:23.410Z
+lww: {
+    model: $records.closed
+    property: $closed
+    optional: true
+}
+member: system:model-property
+
+[jSXliJhbzAxIhPBoS0qqsqqUnuj6I7rmq9wBg1XEl-U]
+nonce: kkC2kZu4wTwGC8x3DLh-ZBs8ffkd3qE7woPLwLitWcE, timestamp: 2026-11-16T02:14:23.410Z
+lww: {
+    name: "by"
+    backend: "lww"
+    value_type: "entityid"
+    minted_for: $records.closed
+    target_model: none
+}
+member: system:property
+
+[3CWv5g5IA-eVMmvcqmWh9oGBzaKW40iBt6UfgctPM_4]
+nonce: 25NnpihB7GieevuFLZdtt6muJN5f3Eijoeuh9LZK69M, timestamp: 2026-11-16T02:14:23.410Z
+lww: {
+    model: $records.closed
+    property: $by
+    optional: true
+}
+member: system:model-property
+
+[Pz8uI2UII5DiKMoa1MXLGUKharPn1dtMmen3ZK7C0bY]
+nonce: nfzshwG2ZJW-yf0Wh6tY1rgZNkX3sj1XUwhtimfIuzo, timestamp: 2026-11-16T02:14:23.410Z
+lww: {
+    name: "outcome"
+    backend: "lww"
+    value_type: "string"
+    minted_for: $records.closed
+    target_model: none
+}
+member: system:property
+
+[QRff3g6s1bzRiSLVWWkmQTp24jr3C7S2kEyEBfFQTKY]
+nonce: RGFoiVrcyy7P6uVHymJTUNlwjtp-D3q3L3K_nPvAsgA, timestamp: 2026-11-16T02:14:23.410Z
+lww: {
+    model: $records.closed
+    property: $outcome
+    optional: true
+}
+member: system:model-property
+
+[pvDpaO5E8DWlt4Ik9_xOzXknPydsdnT-8n2iYnBuLBc]
+nonce: CTCc5NRxisf5eiCfMyAqKxSNmqDglvb-NQ_qZy__Vpc, timestamp: 2026-11-16T02:14:23.410Z
+lww: {
+    name: "reason"
+    backend: "lww"
+    value_type: "string"
+    minted_for: $records.closed
+    target_model: none
+}
+member: system:property
+
+[2sTIxvr4IWz_xavXfC3ZdKDHAq2vLA_tY0cmR5LVL6U]
+nonce: eBBh9Mukycj09yQntkIBEJago1CrDWd-TKXhAhCRT6k, timestamp: 2026-11-16T02:14:23.410Z
+lww: {
+    model: $records.closed
+    property: $reason
+    optional: true
+}
+member: system:model-property

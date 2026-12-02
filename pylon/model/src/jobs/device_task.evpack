@@ -1,0 +1,203 @@
+[gH1VE2-u6OsC24rlZn31cos7N4dtc0ob71UbOb5PyUc]
+nonce: Wi8Mb2KfY73pk8ryOq9BCTvwWLM8HPCqHlP3rtIMuLc, timestamp: 2026-11-20T06:53:45.582Z
+lww: { label: "jobs.device_task", name: "DeviceTask" }, member: system:model
+
+[Ir070Dr7Dh6gFC6cbkuW6kXFendqNyfifPOBn1gDIBQ]
+nonce: MnCru8aodEk5smHFPJXeWoAuwurnToQs1BHjrScq_O8, timestamp: 2026-11-20T06:53:45.582Z
+lww: {
+    name: "device"
+    backend: "lww"
+    value_type: "entityid"
+    minted_for: $jobs.device_task
+    target_model: none
+}
+member: system:property
+
+[pmHEnZKtksKDtdg0XY4oSTBZrPVJ36NmGXQjdyTkPOI]
+nonce: MIG8eYUSr_eYZ1324BLx_6GH3Z0TT9HzXzQu0iPo-fM, timestamp: 2026-11-20T06:53:45.582Z
+lww: {
+    model: $jobs.device_task
+    property: $device
+    optional: false
+}
+member: system:model-property
+
+[_P1h-PbMTfMlbjSUR8zYwMqulZ0TLFAxkBvN4zOy0ds]
+nonce: yruExC3yb6HQyHh6aFHdzVCn2s6AeNVHnjlW4-N860M, timestamp: 2026-11-20T06:53:45.583Z
+lww: {
+    name: "job_id"
+    backend: "lww"
+    value_type: "string"
+    minted_for: $jobs.device_task
+    target_model: none
+}
+member: system:property
+
+[wGGFrEd7RD_tDAaxLlXOvoSEMyCqZMYE02J1BZnzVNw]
+nonce: 9w2l2FH1xJCROiPnog4iMk5myuYJiCElkXQvr4eTR-M, timestamp: 2026-11-20T06:53:45.583Z
+lww: {
+    model: $jobs.device_task
+    property: $job_id
+    optional: false
+}
+member: system:model-property
+
+[woM44WWJUPt9VA5_mICPxJo52cZ3SRZfyfMBCWdBkOU]
+nonce: PXM8mMud_4Sopzp2yXUDsbAMuySrJ78tdzAff_LcoUE, timestamp: 2026-11-20T06:53:45.583Z
+lww: {
+    name: "name"
+    backend: "lww"
+    value_type: "string"
+    minted_for: $jobs.device_task
+    target_model: none
+}
+member: system:property
+
+[Vl4oAX3HuobUfsZAHWCIbaTn6UunT5Zb_6fFV2KGJeI]
+nonce: nYSHv8yqOoU5zuLuy5We3SwRwyIWtCJmdHgEIIUoLqo, timestamp: 2026-11-20T06:53:45.583Z
+lww: {
+    model: $jobs.device_task
+    property: $name
+    optional: false
+}
+member: system:model-property
+
+[_n0uzqY0edWZNygupXJy8fT8ZI1wZvQWPgyRSVSDs9c]
+nonce: E6YWQUwD_cMC7HxVFoKTTgO_20rBw7IdlP69JvlPU3U, timestamp: 2026-11-20T06:53:45.583Z
+lww: {
+    name: "asked_by"
+    backend: "lww"
+    value_type: "string"
+    minted_for: $jobs.device_task
+    target_model: none
+}
+member: system:property
+
+[zHE3Qxh85QQRcRVTK9rcwcDuWHKA6-9DST2eaj-aSM0]
+nonce: 2en6uRM4aoR7UxXFegVovmf7dd5HBWAvy059pV7KYW4, timestamp: 2026-11-20T06:53:45.583Z
+lww: {
+    model: $jobs.device_task
+    property: $asked_by
+    optional: true
+}
+member: system:model-property
+
+[EA6LSjpkoJ_kk5912h4f_hZxby12Xp-HoIcYlDsOaTQ]
+nonce: hpGW_URLfKiTEPTG_FF7z0kHuPfeaXVJIxD6mQmTEOU, timestamp: 2026-11-20T06:53:45.583Z
+lww: {
+    name: "state"
+    backend: "lww"
+    value_type: "string"
+    minted_for: $jobs.device_task
+    target_model: none
+}
+member: system:property
+
+[b_8Lw_-nZB27Gkm2pS7DkwBhIX2a7eqOWZ0VSxsQsAE]
+nonce: A6IwAa8LFibswkpU39QfZ2YjGLqZAXhB1K83VO6ihWk, timestamp: 2026-11-20T06:53:45.583Z
+lww: {
+    model: $jobs.device_task
+    property: $state
+    optional: false
+}
+member: system:model-property
+
+[A-MMHk-A4rvSbA6B3jRMXUr5hYOgfeMDMR6qT52MC1s]
+nonce: E9gYHqv7Au6rU5I5KPUyKyrfZiuyncBUrS1RvRTFypA, timestamp: 2026-11-20T06:53:45.583Z
+lww: {
+    name: "failure_code"
+    backend: "lww"
+    value_type: "string"
+    minted_for: $jobs.device_task
+    target_model: none
+}
+member: system:property
+
+[0Pm9ovDNQ0WutNfCbr1cq8fz9gio1IDIYWAHk0WJV3Q]
+nonce: ySN4XCjvEZ3JBaxiOs0LQinLz8ZECoUEWhf2D4-s7qQ, timestamp: 2026-11-20T06:53:45.583Z
+lww: {
+    model: $jobs.device_task
+    property: $failure_code
+    optional: true
+}
+member: system:model-property
+
+[dfb9nfSGTLj9NbQBfDrP7iYDWc7JwNLlkK-jJhFbNKM]
+nonce: -wQo1Ozob8vzp4-F_zNrnO26wcMPZ46HmBFtsyTE7oY, timestamp: 2026-11-20T06:53:45.583Z
+lww: {
+    name: "failure_message"
+    backend: "lww"
+    value_type: "string"
+    minted_for: $jobs.device_task
+    target_model: none
+}
+member: system:property
+
+[GL2Y8i_Asv0cT8ezK4FksnGi5oLJaZh28ToabkEvXKU]
+nonce: Bzb5r7pKa6nN6W1aMcYCeA0MCf33gOS3X1JdmTb5yes, timestamp: 2026-11-20T06:53:45.583Z
+lww: {
+    model: $jobs.device_task
+    property: $failure_message
+    optional: true
+}
+member: system:model-property
+
+[DUbPwHo0_X3ezRU9FZYVNHqsVdVj0_5AF3pMg_KI5uQ]
+nonce: d1woPCsO_IluxzMDrgtwH0wr2fHwA--jF5EBA7-7mic, timestamp: 2026-11-20T06:53:45.583Z
+lww: {
+    name: "accepted"
+    backend: "lww"
+    value_type: "i64"
+    minted_for: $jobs.device_task
+    target_model: none
+}
+member: system:property
+
+[nlj7iQoMEZrcUahpVSW86TJ2SrAzCof10OK4eKsd2aQ]
+nonce: YVdOBCpXwzqm4YSK6_V_XMIsotk0uqn3WmHT4DbHVdc, timestamp: 2026-11-20T06:53:45.583Z
+lww: {
+    model: $jobs.device_task
+    property: $accepted
+    optional: false
+}
+member: system:model-property
+
+[hfJRCQNsdJwJsri6hW7XHQbZ5PPcIWqTP8XB0uTvn0g]
+nonce: NksAptiZs5fRRo1qvDMWpImvQHAs5QFMZ2BCMlcBcvo, timestamp: 2026-11-20T06:53:45.583Z
+lww: {
+    name: "finished"
+    backend: "lww"
+    value_type: "i64"
+    minted_for: $jobs.device_task
+    target_model: none
+}
+member: system:property
+
+[-D2T5qo2Ua81ooMh7c2KoffLG9PG12teT5PTnj5rXgE]
+nonce: lzfWct985OXp9WQ6swgi8w1cXRO2lz6hurzp5XPHRvk, timestamp: 2026-11-20T06:53:45.583Z
+lww: {
+    model: $jobs.device_task
+    property: $finished
+    optional: true
+}
+member: system:model-property
+
+[FjOi7zmcifCnWUnYQRJqT69S45RmfAvppgwfeeyoYEo]
+nonce: eyrChxO0czyPli90wLwsZ2lW7dd83kVmAaPTZ11yALU, timestamp: 2026-11-23T03:58:59.704Z
+lww: {
+    name: "cups_job"
+    backend: "lww"
+    value_type: "json"
+    minted_for: $jobs.device_task
+    target_model: none
+}
+member: system:property
+
+[pQbZOQEHJrzsubq5aVCatTbJXIL6VvNG3LI4xGkZ1_c]
+nonce: pF31SLCzTYxBU2yGIxX2uBPMjGhu6pnVA3CntnZloi8, timestamp: 2026-11-23T03:58:59.705Z
+lww: {
+    model: $jobs.device_task
+    property: $cups_job
+    optional: true
+}
+member: system:model-property

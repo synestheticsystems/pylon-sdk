@@ -1,0 +1,33 @@
+[package]
+name    = "koinon-pylon-protocol"
+version = "0.0.0"
+edition.workspace = true
+publish = false
+
+[dependencies]
+ankurah            = { workspace = true }
+base64             = { workspace = true }
+# The text of an invitation to pair with a station.
+data-encoding      = { workspace = true }
+iroh-base          = { workspace = true }
+koinon-commons     = { workspace = true }
+ankurah-commons = { workspace = true, features = ["graph"] }
+koinon-pylon-model = { workspace = true }
+bincode = { workspace = true }
+unicode-general-category = "1"
+serde              = { workspace = true }
+serde_json         = { workspace = true }
+# The nonce of a station's sign-in, which a hash ties to the registry it signs in to, and what a
+# station keeps of an invitation's secret.
+sha2               = { workspace = true }
+thiserror          = { workspace = true }
+tokio              = { workspace = true, features = ["io-util"] }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["io-util", "macros", "rt"] }
+
+# The check the Pages workflow runs on the copy of a server's well-known document it deploys, and
+# Release macOS on the server's own answer. Its tests run with the crate's.
+[[example]]
+name = "check_well_known"
+test = true

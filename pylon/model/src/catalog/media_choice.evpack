@@ -1,0 +1,63 @@
+[WMa0ckS8wL_pZJY9WXba9nvK33e3p86AQMLHraTKU24]
+nonce: _-9Nu7qVMwcERGIE-aY2n5JqdoO3SX67CndnyHJi0m0, timestamp: 2026-12-02T10:16:16.241Z
+lww: { label: "org.koinon.pylon.catalog.media_choice", name: "MediaChoice" }, member: system:model
+
+[9_f6uHY2tnUCGR_0GEVuvS4ITh5c2IRy-NQB7Xos99o]
+nonce: ut_uL9j3xLkCUx9SNdCSHQU4cWdtechdvKTrJHz1_Hc, timestamp: 2026-12-02T10:16:16.241Z
+lww: {
+    name: "name"
+    backend: "lww"
+    value_type: "string"
+    minted_for: $org.koinon.pylon.catalog.media_choice
+    target_model: none
+}
+member: system:property
+
+[mB10_RjzhtFgNtCabPviOVRiTCKv6BpirUN1SE2PmTM]
+nonce: FYFCYpmX9ZKuifJkuMcY6mAgOiDWIvEXJXTGzZAWvjw, timestamp: 2026-12-02T10:16:16.241Z
+lww: {
+    model: $org.koinon.pylon.catalog.media_choice
+    property: $name
+    optional: false
+}
+member: system:model-property
+
+[rMaZUVLqZq4_p8JgqH_YV6w-DHZX_IfAWSY8ryiOAGE]
+nonce: zZC10SDn3tJapDFe9ftYPUFAgZjZUejzv84Yz8P3IHc, timestamp: 2026-12-02T10:16:16.241Z
+lww: {
+    name: "width"
+    backend: "lww"
+    value_type: "f64"
+    minted_for: $org.koinon.pylon.catalog.media_choice
+    target_model: none
+}
+member: system:property
+
+[ovdTX1vZIHnoeTaNdM6H8DtsLzq4FYwW9xxWuOaX7SM]
+nonce: rylvO5zWbjL9dqRnA-K4ZlGcsGuILJaSaSuILsjB5T8, timestamp: 2026-12-02T10:16:16.241Z
+lww: {
+    model: $org.koinon.pylon.catalog.media_choice
+    property: $width
+    optional: false
+}
+member: system:model-property
+
+[Ke1i7aV1mdByCa9JWojG_L_8_a_ZNv5wv1ouwqnCRFU]
+nonce: F1HZLRvg-2_aYDe1ePEaVMjyQcYdv_vYO-4_f44_89M, timestamp: 2026-12-02T10:16:16.241Z
+lww: {
+    name: "height"
+    backend: "lww"
+    value_type: "f64"
+    minted_for: $org.koinon.pylon.catalog.media_choice
+    target_model: none
+}
+member: system:property
+
+[ELJUeNvul6PwWydZmmym6FnklR_65FdvSneTpAM4tPk]
+nonce: ldWW7msQOIs2ATST2i-i8ozvNdklQV2pecGXevLEdUA, timestamp: 2026-12-02T10:16:16.241Z
+lww: {
+    model: $org.koinon.pylon.catalog.media_choice
+    property: $height
+    optional: true
+}
+member: system:model-property
