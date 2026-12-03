@@ -249,19 +249,32 @@ impl Sender {
             .map_err(|_| before("opening the request stream timed out"))?
             .map_err(before)?;
         tokio::time::timeout(self.options.request_timeout, async {
-            protocol::write_frame_bytes(&mut send, &bytes, protocol::MAX_ENVELOPE_TO_STATION_LEN).await.map_err(uncertain)?;
-            if let Some(document) = document {
-                send.write_all(document).await.map_err(uncertain)?;
-            }
-            send.finish().map_err(uncertain)?;
-            let bytes = protocol::read_frame_bytes(&mut recv, protocol::MAX_REPLY_LEN).await.map_err(uncertain)?;
-            if protocol::response_id(&bytes).map_err(uncertain)? != id {
-                return Err(uncertain("reply belongs to another request"));
-            }
-            match Reply::<A>::read(&bytes).map_err(uncertain)? {
-                Reply::Answer(answer) => Ok(answer),
-                Reply::Refusal(error) => Err(Error::Refused(error)),
-                Reply::NotUnderstood { components } => Err(Error::NotUnderstood(components)),
+            let upload = async {
+                protocol::write_frame_bytes(&mut send, &bytes, protocol::MAX_ENVELOPE_TO_STATION_LEN).await.map_err(uncertain)?;
+                if let Some(document) = document {
+                    send.write_all(document).await.map_err(uncertain)?;
+                }
+                send.finish().map_err(uncertain)?;
+                Ok::<(), Error>(())
+            };
+            let response = async {
+                let bytes = protocol::read_frame_bytes(&mut recv, protocol::MAX_REPLY_LEN).await.map_err(uncertain)?;
+                if protocol::response_id(&bytes).map_err(uncertain)? != id {
+                    return Err(uncertain("reply belongs to another request"));
+                }
+                match Reply::<A>::read(&bytes).map_err(uncertain)? {
+                    Reply::Answer(answer) => Ok(answer),
+                    Reply::Refusal(error) => Err(Error::Refused(error)),
+                    Reply::NotUnderstood { components } => Err(Error::NotUnderstood(components)),
+                }
+            };
+            tokio::pin!(response);
+            // A station can refuse authority before reading the document and stop our
+            // upload. Only its correlated reply establishes refusal; a stopped upload
+            // or connection close on its own still leaves the outcome unknown.
+            tokio::select! {
+                result = &mut response => result,
+                _ = upload => response.await,
             }
         })
         .await

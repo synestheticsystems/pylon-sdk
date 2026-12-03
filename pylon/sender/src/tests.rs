@@ -206,30 +206,96 @@ fn malformed_saved_state_never_gets_replaced() {
 }
 
 #[tokio::test]
-async fn lost_reply_is_uncertain_and_does_not_trigger_a_retry() {
-    let dir = tempfile::tempdir().unwrap();
-    let server = peer().await;
-    let mut options = local_options(&server);
-    options.request_timeout = Duration::from_millis(100);
-    let sender = Sender::with_options(dir.path().join("sender"), "Example", options).await.unwrap();
-    let station = Station {
-        endpoint: protocol::public_key_text(&server.id()),
-        name: "Test station".into(),
-        station: EntityId::from_bytes([1; 32]),
-        application: sender.application,
-        grant: EntityId::from_bytes([2; 32]),
-    };
-    let serving = tokio::spawn(async move {
-        let connection = server.accept().await.unwrap().await.unwrap();
-        let (_send, mut recv) = connection.accept_bi().await.unwrap();
-        protocol::read_frame_bytes(&mut recv, protocol::MAX_ENVELOPE_TO_STATION_LEN).await.unwrap();
-        // Leave the response pending. A second request would be an unsafe implicit retry.
-        assert!(connection.accept_bi().await.is_err());
-        server.close().await;
-    });
-    assert!(matches!(sender.devices(&station).await, Err(Error::OutcomeUnknown(_))));
-    sender.close().await;
-    serving.await.unwrap();
+async fn lost_reply_or_connection_close_is_uncertain_and_does_not_trigger_a_retry() {
+    for closes in [false, true] {
+        let dir = tempfile::tempdir().unwrap();
+        let server = peer().await;
+        let mut options = local_options(&server);
+        options.request_timeout = Duration::from_millis(100);
+        let sender = Sender::with_options(dir.path().join("sender"), "Example", options).await.unwrap();
+        let station = Station {
+            endpoint: protocol::public_key_text(&server.id()),
+            name: "Test station".into(),
+            station: EntityId::from_bytes([1; 32]),
+            application: sender.application,
+            grant: EntityId::from_bytes([2; 32]),
+        };
+        let serving = tokio::spawn(async move {
+            let connection = server.accept().await.unwrap().await.unwrap();
+            let (_send, mut recv) = connection.accept_bi().await.unwrap();
+            protocol::read_frame_bytes(&mut recv, protocol::MAX_ENVELOPE_TO_STATION_LEN).await.unwrap();
+            if closes {
+                // An authenticated close is connection-wide, not a correlated job refusal.
+                connection.close(0u32.into(), b"not authorized");
+            } else {
+                // Leave the response pending. A second request would be an unsafe implicit retry.
+                assert!(connection.accept_bi().await.is_err());
+            }
+            server.close().await;
+        });
+        assert!(matches!(sender.devices(&station).await, Err(Error::OutcomeUnknown(_))));
+        sender.close().await;
+        serving.await.unwrap();
+    }
+}
+
+#[tokio::test]
+async fn early_refusal_survives_a_stopped_document_upload() {
+    for correlated in [true, false] {
+        let dir = tempfile::tempdir().unwrap();
+        let server = peer().await;
+        let mut options = local_options(&server);
+        options.request_timeout = Duration::from_secs(5);
+        let sender = Sender::with_options(dir.path().join("sender"), "Example", options).await.unwrap();
+        let station = Station {
+            endpoint: protocol::public_key_text(&server.id()),
+            name: "Test station".into(),
+            station: EntityId::from_bytes([1; 32]),
+            application: sender.application,
+            grant: EntityId::from_bytes([2; 32]),
+        };
+        let serving = tokio::spawn(async move {
+            let connection = server.accept().await.unwrap().await.unwrap();
+            let (mut send, mut recv) = connection.accept_bi().await.unwrap();
+            let request = protocol::read_frame_bytes(&mut recv, protocol::MAX_ENVELOPE_TO_STATION_LEN).await.unwrap();
+            // Reject the authority before reading a document, as the station does. The upload
+            // exceeds the stream's receive window, so a sender that only reads after uploading
+            // cannot recover the refusal from the resulting STOP_SENDING.
+            recv.stop(0u32.into()).unwrap();
+            let refusal: Reply<JobReport> = Reply::Refusal(Refusal { code: RefusalCode::NotAuthorized, message: "grant closed".into() });
+            let bytes = if correlated {
+                refusal.envelope_with_id(protocol::request_id(&request).unwrap()).unwrap()
+            } else {
+                refusal.envelope().unwrap()
+            };
+            protocol::write_frame_bytes(&mut send, &bytes, protocol::MAX_REPLY_LEN).await.unwrap();
+            send.finish().unwrap();
+            // The receiver of the final reply closes after reading it. No second request is
+            // allowed: transport recovery must never silently retry a print.
+            assert!(tokio::time::timeout(Duration::from_secs(10), connection.accept_bi()).await.unwrap().is_err());
+            server.close().await;
+        });
+        let result = sender
+            .print(
+                &station,
+                PrintJob {
+                    id: "rejected-before-document".into(),
+                    device: EntityId::from_bytes([3; 32]),
+                    name: "Synthetic document".into(),
+                    format: MimeType::new("application/pdf").unwrap(),
+                    copies: NonZeroU32::MIN,
+                },
+                &vec![0; 8 * 1024 * 1024],
+            )
+            .await;
+        if correlated {
+            assert!(matches!(result, Err(Error::Refused(Refusal { code: RefusalCode::NotAuthorized, .. }))), "{result:?}");
+        } else {
+            assert!(matches!(result, Err(Error::OutcomeUnknown(_))), "{result:?}");
+        }
+        sender.close().await;
+        serving.await.unwrap();
+    }
 }
 
 #[cfg(unix)]
