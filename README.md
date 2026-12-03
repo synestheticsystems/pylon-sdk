@@ -1,12 +1,10 @@
 # Pylon SDK
 
-The registry, wire protocol and registry records used to connect business software to
-[Pylon for Mac](https://pylon.koinon.group/). Start with the
+Connect your application to printers and scales through
+[Pylon](https://pylon.koinon.group/). Use the [direct sender library](pylon/sender/README.md)
+to pair with Pylon and send jobs from your application. To give a cloud application a
+REST API, start with the
 [registry template](https://github.com/synestheticsystems/pylon-registry-template).
-
-This initial source release targets Pylon 0.1.1. It speaks `koinon/pylon/2`, retains the
-released version-1 registration compatibility path, and includes the
-`koinon/pylon/direct/1` protocol types. It does not include the native Pylon app.
 
 ## Crates
 
@@ -15,39 +13,39 @@ released version-1 registration compatibility path, and includes the
   (8080); the authenticated API listens on `PYLON_API_BIND` (127.0.0.1:8081).
 - `koinon-pylon-protocol`: discovery, signed jobs, registration and direct protocol types,
   plus the registry HTTP request and response types.
-- `koinon-pylon-model`: the records needed by the registry and compatibility migration.
+- `koinon-pylon-model`: device, registration and access records used by the registry.
 - `koinon-pylon-sender`: a [direct sender library](pylon/sender/README.md) with persistent
   pairing, signed print jobs, device listing and scale reads. Includes a runnable example.
 
-These are Git dependencies, pinned together to a commit. They are not crates.io releases.
-All external dependencies are public. The lockfile pins the tested dependency graph.
-Rust 1.99.1 was used for validation.
+Use these crates as Git dependencies and pin them to the same SDK commit.
+
+The registry supports `koinon/pylon/2` and version-1 station registrations. Direct
+connections use `koinon/pylon/direct/1`.
+
+## Build the SDK
+
+Use the lockfile for a reproducible build. On Linux, install `pkg-config` and the OpenSSL
+development headers. The following commands select Rust 1.99.1:
 
 ```sh
-cargo test --locked
-cargo fmt --all --check
+rustup toolchain install 1.99.1 --profile minimal --component rustfmt
+cargo +1.99.1 test --locked
+cargo +1.99.1 fmt --all --check
 ```
-
-The tests include simulated stations, a local identity provider and synthetic frozen
-version-1 exchanges. The SQLite fixture is generated test data (Ada, Acme and Globex),
-not a production database. Tests generate signing keys at runtime or use explicitly
-fixed test keys. Native window, LAN discovery and physical device validation are separate
-from this suite.
 
 ## Registry settings and limits
 
-See the template for initialization, OIDC configuration, deployment, HTTP examples and
-validation. The registry requires persistent endpoint and session keys in production.
-`PYLON_CATALOG_FILE` optionally names an operator-supplied JSON catalog. No private vendor
-catalog is included. Without a catalog, no raw printer-language mappings are advertised.
+Follow the [registry template's setup guide](https://github.com/synestheticsystems/pylon-registry-template)
+for database initialization, sign-in configuration, deployment and HTTP examples. Keep
+the endpoint and session keys persistent across restarts. Set `PYLON_CATALOG_FILE` to
+your JSON catalog if you need to advertise raw printer-language mappings; without a
+catalog, none are advertised.
 
-The server API supports one hosted application per registry. It does not provide a UI or
-an OIDC login client for your business software. `/ws` retains the delivered policy,
-which allows authenticated users to read records across scopes; do not expose that route
-in a multi-tenant deployment. The default public listener exposes only discovery and
-health. REST authorization remains scope checked. Token replay memory is process local.
-Connection admission has no global rate limit; use network controls appropriate to your
-installation. These limitations are inherited from the delivered implementation.
+Each registry serves one hosted application. Your application supplies its own UI and
+OIDC login flow.
 
-The protocol and minted definitions match the delivered release. This extraction changes
-HTTP listener separation and catalog loading; it does not implement a new envelope format.
+The public HTTP listener serves discovery and health. Keep `/ws` private in a
+multi-tenant deployment: authenticated WebSocket clients can read records across
+scopes. REST requests enforce scope permissions. Token replay detection is kept in memory, resets on restart and is not shared
+between registry processes. Apply connection-rate controls at your network
+boundary; the server has no global connection-rate limit.

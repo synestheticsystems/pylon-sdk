@@ -1,16 +1,17 @@
 # Send jobs directly to Pylon
 
-`koinon-pylon-sender` is a Rust library for pairing with Pylon, listing permitted devices,
-sending print jobs, and reading scales. It uses the delivered direct protocol and signs
-every job with your application's persistent key. No registry or login is needed.
+`koinon-pylon-sender` is a Rust direct sender library for pairing with Pylon, listing
+permitted devices, sending print jobs and reading scales. It signs every job with your
+application's persistent key. No registry or login is needed.
 
-In Pylon, open **Sharing → Add computer**, select the devices to share, and copy the
-invitation. The invitation can be claimed once and expires after one day. Treat it like
-a temporary password. Pylon's owner can block the resulting application later.
+In Pylon, open **Sharing → Add computer**, select the devices to share, then choose
+**Create invitation** and **Copy invitation**. The invitation can be claimed once and
+expires after one day. Keep it private: the first application to claim it gains access
+to those devices. Use **Remove access** in Sharing to withdraw that access later.
 
 ## Try the example
 
-From a checkout of this repository:
+From a checkout of this repository, run the [command-line example](examples/direct.rs):
 
 ```sh
 cargo run --locked -p koinon-pylon-sender --example direct -- pair
@@ -24,14 +25,17 @@ The example saves its identity and pairings in `.pylon-sender/`; keep that direc
 private, back it up, and exclude it from source control. Set `PYLON_SENDER_STATE` to use
 another directory. Only one process may open the directory at a time.
 
-For a strict local-network connection, set `PYLON_LOCAL_ONLY=1`. To bypass multicast
-discovery, also set `PYLON_STATION_ADDRESS=192.168.1.20:12345` to Pylon's actual UDP
-address. With several paired stations, set `PYLON_STATION` to the chosen endpoint key.
+To disable relays in the example, set `PYLON_LOCAL_ONLY=1`. If multicast discovery is
+unavailable, set `PYLON_STATION_ADDRESS` to Pylon's UDP address, such as
+`192.168.1.20:12345`. With several paired stations, set `PYLON_STATION` to the chosen
+endpoint key. These environment variables configure the example; use `Options` and
+`Sender::with_options` to configure networking in your own application.
 
 ## Use the library
 
 Add `koinon-pylon-sender` from this Git repository, pin its revision in your manifest,
-and use Tokio for the async runtime. The example is a complete executable; the core is:
+and use Tokio for the async runtime. Pair once, list the shared devices, and send a job
+to the printer your user chooses:
 
 ```rust,no_run
 use koinon_pylon_sender::{MimeType, PrintJob, Sender};
@@ -60,10 +64,9 @@ only works with the application identity that paired it. `sender.weigh(&station,
 returns the scale's value and readiness status. A disconnected or unsupported device
 is reported by Pylon; the library does not assume that every listed device is usable.
 
-Default networking tries local mDNS and the encrypted relays known to Pylon. Relays
-may carry the end-to-end encrypted connection when a direct network path is unavailable.
-`Options::local_only` disables all relays. This is direct **application-to-Pylon**
-communication either way; it never sends the document through a registry API.
+The sender uses local mDNS to find Pylon and can reach it through encrypted relays when
+a direct network path is unavailable. `Options::local_only` disables relay use. The
+connection remains end-to-end encrypted between your application and Pylon.
 
 ## Job outcomes and retries
 
@@ -95,8 +98,3 @@ not replace an existing approval of the same sender key.
 ```sh
 cargo test --locked -p koinon-pylon-sender --all-targets
 ```
-
-Tests use synthetic local QUIC peers. They cover invitation exchange, identity and
-pairing persistence, verification of the signed print and document hash, response
-correlation, and refusal handling. They do not print, exercise a physical scale, or
-establish Internet/LAN reachability in a particular deployment.
