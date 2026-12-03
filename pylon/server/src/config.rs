@@ -60,6 +60,7 @@ pub(crate) struct Provider {
     /// it, so that a station signs in as it.
     pub station_client_id: String,
     pub station_redirect_mode: koinon_pylon_protocol::rest::StationRedirectMode,
+    pub station_public_client_secret: Option<Box<koinon_pylon_protocol::rest::PublicClientSecret>>,
 }
 
 /// Where the server keeps its node's records.
@@ -138,6 +139,7 @@ pub(crate) const OIDC_ISSUER: &str = "PYLON_OIDC_ISSUER";
 pub(crate) const WEB_CLIENT_IDS: &str = "PYLON_WEB_CLIENT_IDS";
 pub(crate) const STATION_CLIENT_ID: &str = "PYLON_STATION_CLIENT_ID";
 pub(crate) const STATION_REDIRECT_MODE: &str = "PYLON_STATION_REDIRECT_MODE";
+pub(crate) const STATION_PUBLIC_CLIENT_SECRET: &str = "PYLON_STATION_PUBLIC_CLIENT_SECRET";
 pub(crate) const WEB_ORIGINS: &str = "PYLON_WEB_ORIGINS";
 pub(crate) const ADVERTISED_ADDRESSES: &str = "PYLON_ADVERTISED_ADDRESSES";
 pub(crate) const RELAYS: &str = "PYLON_RELAYS";
@@ -239,6 +241,8 @@ impl Config {
             }
         };
         let provider = Provider {
+            station_public_client_secret: lookup(STATION_PUBLIC_CLIENT_SECRET)?
+                .map(|value| Box::new(koinon_pylon_protocol::rest::PublicClientSecret::new(value))),
             issuer: parse_issuer(&required(OIDC_ISSUER)?)?,
             web_client_ids: parse_list(WEB_CLIENT_IDS, &required(WEB_CLIENT_IDS)?, |id| Ok(id.to_owned()))?,
             station_client_id: required(STATION_CLIENT_ID)?.trim().to_owned(),
@@ -248,6 +252,14 @@ impl Config {
                 Some(_) => return Err(ConfigError::new(STATION_REDIRECT_MODE, "must be custom_scheme or loopback")),
             },
         };
+        if let Some(value) = &provider.station_public_client_secret {
+            if provider.station_redirect_mode != koinon_pylon_protocol::rest::StationRedirectMode::Loopback
+                || value.as_str().trim().is_empty()
+            {
+                return Err(ConfigError::new(STATION_PUBLIC_CLIENT_SECRET, "requires explicit loopback mode and a nonempty public desktop-client value; never use a confidential web-client secret"));
+            }
+            warn!("{STATION_PUBLIC_CLIENT_SECRET} is deliberately published in discovery for desktop clients; it must not contain a confidential credential");
+        }
         let web_origins = match lookup(WEB_ORIGINS)? {
             Some(text) => parse_list(WEB_ORIGINS, &text, parse_origin)?,
             None => Vec::new(),

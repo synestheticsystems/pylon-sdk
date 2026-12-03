@@ -81,6 +81,29 @@ impl StationRedirectMode {
     }
 }
 
+/// A provider-issued parameter for a public installed client. Google desktop clients
+/// require this token parameter even though it cannot be kept confidential in installed
+/// software. This value is deliberately distributed in discovery: NEVER put a confidential
+/// web-client secret or a service-account credential here. PKCE remains required.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(transparent)]
+pub struct PublicClientSecret(String);
+
+impl PublicClientSecret {
+    pub fn new(value: String) -> Self {
+        Self(value)
+    }
+    pub fn as_str(&self) -> &str {
+        &self.0
+    }
+}
+
+impl std::fmt::Debug for PublicClientSecret {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("PublicClientSecret([redacted])")
+    }
+}
+
 /// How a station signs a person in to this registry, as a native app does (RFC 8252): with the
 /// identity provider the registry trusts, as the public client the provider registered for
 /// stations, with the callback selected by `redirect_mode`. The station then hands the ID
@@ -88,6 +111,10 @@ impl StationRedirectMode {
 /// [`crate::RequestToRegistry::SignIn`].
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct StationSignIn {
+    /// Optional publicly distributed desktop-client token parameter. Sent only in the token
+    /// POST, never in the browser URL. Supported with explicit loopback mode only.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub public_client_secret: Option<Box<PublicClientSecret>>,
     /// Custom scheme by default; loopback uses a temporary 127.0.0.1 port and /auth/callback.
     #[serde(default, skip_serializing_if = "StationRedirectMode::is_custom_scheme")]
     pub redirect_mode: StationRedirectMode,
@@ -97,7 +124,7 @@ pub struct StationSignIn {
     /// signed.
     pub issuer: String,
     /// The client id the provider gave stations, which the station signs in as, with PKCE and
-    /// no secret. The registry accepts only ID tokens issued to it.
+    /// no confidential secret. The registry accepts only ID tokens issued to it.
     pub client_id: String,
     /// The OpenID Connect scopes the station asks the provider for, such as `openid`,
     /// `profile` and `email`, which say what the ID token tells of the person.
@@ -139,6 +166,17 @@ mod tests {
         assert!(serde_json::from_value::<WellKnown>(current).is_err());
     }
 
+    #[test]
+    fn a_public_desktop_value_is_serialized_explicitly_but_redacted_in_debug() {
+        let mut json = document_json("e");
+        json["station_sign_in"]["redirect_mode"] = serde_json::json!("loopback");
+        json["station_sign_in"]["public_client_secret"] = serde_json::json!("test-installed-value");
+        let read: WellKnown = serde_json::from_value(json.clone()).unwrap();
+        assert_eq!(read.station_sign_in.public_client_secret.as_ref().unwrap().as_str(), "test-installed-value");
+        assert_eq!(serde_json::to_value(&read).unwrap(), json);
+        assert!(!format!("{read:?}").contains("test-installed-value"));
+    }
+
     /// An endorsement, as the application's key signed it.
     fn hosted() -> SignedStatement {
         examples::statement(b"a hosting's envelope".to_vec())
@@ -155,6 +193,7 @@ mod tests {
             addresses: vec!["203.0.113.5:4433".into(), "[2001:db8::5]:4433".into()],
             relay_url: Some("https://relay.example.com/".into()),
             station_sign_in: StationSignIn {
+                public_client_secret: None,
                 redirect_mode: Default::default(),
                 issuer: "https://id.example.com".into(),
                 client_id: "app_stations".into(),

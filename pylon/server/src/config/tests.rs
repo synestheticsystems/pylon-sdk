@@ -46,6 +46,7 @@ fn a_production_environment_reads_as_these_settings() {
     assert_eq!(
         config.provider,
         Provider {
+            station_public_client_secret: None,
             station_redirect_mode: Default::default(),
             issuer: "https://id.idp.to".to_owned(),
             web_client_ids: vec!["app_web".to_owned(), "app_web_development".to_owned()],
@@ -261,4 +262,17 @@ fn loopback_is_an_explicit_station_client_setting() {
     assert_eq!(read(&environment).unwrap().provider.station_redirect_mode, koinon_pylon_protocol::rest::StationRedirectMode::CustomScheme);
     environment.insert("PYLON_STATION_REDIRECT_MODE", "typo".into());
     assert_eq!(refused(&environment), "PYLON_STATION_REDIRECT_MODE");
+}
+
+#[test]
+fn public_desktop_token_parameter_requires_explicit_loopback_and_never_prints_its_value() {
+    let mut environment = production();
+    environment.insert(STATION_PUBLIC_CLIENT_SECRET, "test-installed-value".into());
+    assert_eq!(refused(&environment), STATION_PUBLIC_CLIENT_SECRET);
+    environment.insert(STATION_REDIRECT_MODE, "loopback".into());
+    let config = read(&environment).unwrap();
+    assert_eq!(config.provider.station_public_client_secret.as_ref().unwrap().as_str(), "test-installed-value");
+    assert!(!format!("{:?}", config.provider).contains("test-installed-value"));
+    environment.insert(STATION_PUBLIC_CLIENT_SECRET, " ".into());
+    assert_eq!(refused(&environment), STATION_PUBLIC_CLIENT_SECRET);
 }

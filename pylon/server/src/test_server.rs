@@ -74,6 +74,7 @@ impl TestServer {
         let provider = TestProvider::start().await;
         let (node, context) = node::open(engine, &test_keys::session_keys()).await.unwrap();
         let settings = Provider {
+            station_public_client_secret: None,
             station_redirect_mode: Default::default(),
             issuer: provider.issuer.clone(),
             web_client_ids: vec![WEB_CLIENT.into()],

@@ -77,6 +77,7 @@ pub(crate) struct SignIn {
     /// The stations' one client, as the list of clients a token check takes.
     station_client_ids: [String; 1],
     station_redirect_mode: koinon_pylon_protocol::rest::StationRedirectMode,
+    station_public_client_secret: Option<Box<koinon_pylon_protocol::rest::PublicClientSecret>>,
     /// The server's own key, which the nonce of a station's sign-in ties the sign-in to.
     server_key: PublicKey,
     tokens: IdTokenChecker,
@@ -93,6 +94,7 @@ impl SignIn {
             web_client_ids: provider.web_client_ids.clone(),
             station_client_ids: [provider.station_client_id.clone()],
             station_redirect_mode: provider.station_redirect_mode,
+            station_public_client_secret: provider.station_public_client_secret.clone(),
             server_key,
             tokens: IdTokenChecker::new(provider.issuer.clone(), http),
             people: People::new(context),
@@ -136,6 +138,7 @@ impl SignIn {
     /// How a station signs a person in to this server, as its well-known document says.
     pub fn station_sign_in(&self) -> StationSignIn {
         StationSignIn {
+            public_client_secret: self.station_public_client_secret.clone(),
             redirect_mode: self.station_redirect_mode,
             issuer: self.issuer.clone(),
             client_id: self.station_client_ids[0].clone(),
@@ -177,6 +180,7 @@ mod tests {
 
     fn sign_in(provider: &TestProvider, context: Context) -> SignIn {
         let settings = Provider {
+            station_public_client_secret: None,
             station_redirect_mode: Default::default(),
             issuer: provider.issuer.clone(),
             web_client_ids: vec!["app_web".into(), "app_web_development".into()],
@@ -255,6 +259,7 @@ mod tests {
         assert_eq!(
             station_sign_in,
             StationSignIn {
+                public_client_secret: None,
                 redirect_mode: Default::default(),
                 issuer: provider.issuer.clone(),
                 client_id: "app_stations".into(),
